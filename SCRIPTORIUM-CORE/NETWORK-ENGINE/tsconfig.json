@@ -1,0 +1,27 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/graphdb" },
+    { "path": "packages/edge-graphdb" },
+    { "path": "packages/node" },
+    { "path": "packages/mongo" },
+    { "path": "packages/graphql" },
+    { "path": "packages/mcp" },
+    { "path": "packages/mcp-runtime" },
+    { "path": "packages/contract-adapters" },
+    { "path": "packages/network-engine" },
+    { "path": "packages/pubsub" },
+    { "path": "packages/edge-pubsub" },
+    { "path": "packages/edge-graphql" },
+    { "path": "packages/edge-mcp" },
+    { "path": "packages/edge-rest" },
+    { "path": "packages/browser" },
+    { "path": "LANGUAGES/aleph-lang/package" },
+    { "path": "LANGUAGES/aleph-lang/app" },
+    { "path": "LANGUAGES/compose-lang/package" },
+    { "path": "LANGUAGES/compose-lang/app" },
+    { "path": "packages/apps" },
+    { "path": "packages/apps/gateway" }
+  ]
+}

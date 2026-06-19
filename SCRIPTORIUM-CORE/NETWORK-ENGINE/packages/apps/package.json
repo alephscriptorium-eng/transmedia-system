@@ -1,0 +1,33 @@
+{
+  "name": "@network-engine/apps",
+  "version": "1.0.0",
+  "description": "App runner and examples for Network-Engine",
+  "main": "index.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@network-engine/core": "workspace:*",
+    "@network-engine/network-engine": "workspace:*",
+    "@network-engine/aleph-lang-app": "workspace:*",
+    "@network-engine/compose-lang-app": "workspace:*",
+    "@network-engine/pubsub": "workspace:*",
+    "@network-engine/graphdb": "workspace:*",
+    "@network-engine/mcp": "workspace:*",
+    "@network-engine/mcp-runtime": "workspace:*",
+    "@network-engine/edge-mcp": "workspace:*",
+    "@network-engine/edge-rest": "workspace:*",
+    "@network-engine/edge-pubsub": "workspace:*"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.7.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "vite": "^6.0.0",
+    "vite-plugin-singlefile": "^2.3.0"
+  },
+  "overrides": {
+    "vite": {
+      "rollup": "npm:@rollup/wasm-node"
+    }
+  }
+}

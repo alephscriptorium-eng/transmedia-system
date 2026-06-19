@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "types": ["node", "bun"]
+  },
+  "include": ["src/**/*"],
+  "exclude": ["src/catalog/aleph-os/ui/**"],
+  "references": [
+    { "path": "../core" },
+    { "path": "../network-engine" },
+    { "path": "../graphdb" },
+    { "path": "../pubsub" },
+    { "path": "../mcp" },
+    { "path": "../mcp-runtime" },
+    { "path": "../edge-rest" },
+    { "path": "../edge-mcp" },
+    { "path": "../edge-pubsub" },
+    { "path": "../../LANGUAGES/aleph-lang/app" },
+    { "path": "../../LANGUAGES/compose-lang/app" }
+  ]
+}

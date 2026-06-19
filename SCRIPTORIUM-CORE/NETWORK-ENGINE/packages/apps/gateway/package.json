@@ -1,0 +1,22 @@
+{
+  "name": "@network-engine/gateway",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "bun test ./src/**/*.test.ts"
+  },
+  "dependencies": {
+    "@network-engine/core": "workspace:*",
+    "@network-engine/mongo": "workspace:*",
+    "@network-engine/graphql": "workspace:*",
+    "@network-engine/edge-graphql": "workspace:*",
+    "@network-engine/network-engine": "workspace:*",
+    "@network-engine/edge-graphdb": "workspace:*",
+    "@network-engine/graphdb": "workspace:*"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "session_id": "demo-2026-06-20-alpha",
+  "iteration": "alpha",
+  "blocks": [
+    {
+      "block": 1,
+      "engine": "engine-model-A",
+      "anchor": "09-internacionales-polo-ab",
+      "raw_lines": "raw/log-agents-2.md L1-81",
+      "semantic_unit": "Ortodoxia genera herejía; prótesis institucional confundida con cuerpo político"
+    },
+    {
+      "block": 2,
+      "engine": "engine-model-XZ",
+      "anchor": "05-mono-ilustrado-hemos-sido-tontos",
+      "raw_lines": "raw/logs-agent1.md L164-220",
+      "semantic_unit": "Sujeto Soberano Colectivo como dios muerto; Zaratustra cuántico"
+    },
+    {
+      "block": 3,
+      "engine": "engine-model-ZX",
+      "anchor": "04-veredicto-mentira-qa",
+      "raw_lines": "raw/logs-agent1.md L120-163",
+      "semantic_unit": "Veredicto: afirmación no verificable con evidencia disponible"
+    },
+    {
+      "block": 4,
+      "engine": "main-engine",
+      "anchor": "03-godel-cohen-cantor-diamat",
+      "raw_lines": null,
+      "semantic_unit": "Síntesis: democracia algorítmica como prótesis del soberano ilustrado"
+    }
+  ],
+  "linea_aleph_queries": [
+    {
+      "query": "Ciudadano Ilustrado",
+      "oldid": null,
+      "fetched": false
+    }
+  ],
+  "pair": {
+    "conversacion_path": "iterations/alpha/conversacion.md",
+    "transmedia_path": "iterations/alpha/transmedia.md"
+  }
+}

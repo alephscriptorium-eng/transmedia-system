@@ -1,0 +1,17 @@
+{
+  "name": "@network-engine/llm-runtime",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test ./src/**/*.test.ts"
+  },
+  "dependencies": {
+    "@network-engine/core": "workspace:*",
+    "xstate": "^5.19.2"
+  }
+}

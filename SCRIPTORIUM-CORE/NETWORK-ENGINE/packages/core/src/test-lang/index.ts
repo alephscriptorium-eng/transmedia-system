@@ -1,5 +1,5 @@
 import { assign } from 'xstate';
-import { LanguageSemantics, CoreEventBase, UniverseId } from '../types';
+import type { LanguageSemantics, CoreEventBase, UniverseId } from '../types';
 import { createNetworkMachine } from '../engine';
 import { NetworkOrchestrator } from '../orchestrator';
 

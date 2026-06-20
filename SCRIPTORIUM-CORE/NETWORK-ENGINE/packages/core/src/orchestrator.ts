@@ -1,7 +1,8 @@
 import { Subject, Observable } from 'rxjs';
 import { filter, tap } from 'rxjs/operators';
-import { createActor, AnyActorRef, AnyStateMachine } from 'xstate';
-import {
+import { createActor } from 'xstate';
+import type { AnyActorRef, AnyStateMachine } from 'xstate';
+import type {
   LanguageSemantics,
   InferEvent,
   AnyNetworkPlugin,

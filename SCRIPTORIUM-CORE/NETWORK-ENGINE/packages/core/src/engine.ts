@@ -1,5 +1,6 @@
-import { setup, ActionFunction, AnyActorRef } from 'xstate';
-import { LanguageSemantics, InferContext, InferEvent } from './types';
+import { setup } from 'xstate';
+import type { ActionFunction, AnyActorRef } from 'xstate';
+import type { LanguageSemantics, InferContext, InferEvent } from './types';
 
 /**
  * Platform Factory para crear Máquinas de Red.

@@ -2,6 +2,8 @@
 
 Este índice recopila y describe los principales componentes del **Scriptorium** involucrados en el caso de uso del *Future Pipeline Engine*, detallando su rol, capacidades y ruta en el sistema.
 
+**Sprint activo (Transmedia / GAME-XZZX):** [`../NETWORK-ENGINE/SPRINT01/README.md`](../NETWORK-ENGINE/SPRINT01/README.md)
+
 ---
 
 ## 1. Componentes de Transmisión e Interfaz

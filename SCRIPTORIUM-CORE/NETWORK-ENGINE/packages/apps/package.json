@@ -17,7 +17,10 @@
     "@network-engine/mcp-runtime": "workspace:*",
     "@network-engine/edge-mcp": "workspace:*",
     "@network-engine/edge-rest": "workspace:*",
-    "@network-engine/edge-pubsub": "workspace:*"
+    "@network-engine/edge-pubsub": "workspace:*",
+    "@network-engine/llm-runtime": "workspace:*",
+    "@network-engine/edge-openrouter": "workspace:*",
+    "@network-engine/edge-llm-fs": "workspace:*"
   },
   "devDependencies": {
     "@modelcontextprotocol/ext-apps": "^1.7.0",

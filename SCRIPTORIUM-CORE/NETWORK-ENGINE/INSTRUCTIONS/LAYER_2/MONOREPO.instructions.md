@@ -30,6 +30,9 @@ NETWORK-ENGINE/                      ← raíz del monorepo (Bun workspaces)
 │   ├── edge-graphql/                ← @network-engine/edge-graphql
 │   ├── edge-graphdb/                ← @network-engine/edge-graphdb
 │   ├── edge-pubsub/                 ← @network-engine/edge-pubsub
+│   ├── llm-runtime/                 ← @network-engine/llm-runtime
+│   ├── edge-openrouter/             ← @network-engine/edge-openrouter
+│   ├── edge-llm-fs/                 ← @network-engine/edge-llm-fs
 │   ├── contract-adapters/           ← @network-engine/contract-adapters
 │   ├── network-engine/              ← @network-engine/network-engine (composition root)
 │   └── apps/                        ← @network-engine/apps
@@ -63,7 +66,7 @@ NETWORK-ENGINE/                      ← raíz del monorepo (Bun workspaces)
 
 # Packages
 
-17 paquetes bajo `packages/*` + el sub-paquete operativo `packages/apps/gateway`. Agrupados por capa arquitectónica.
+20 paquetes bajo `packages/*` + el sub-paquete operativo `packages/apps/gateway`. Agrupados por capa arquitectónica.
 
 ## Núcleo
 
@@ -173,6 +176,63 @@ Hub de eventos Socket.IO: `PubSubHub`/`createPubSubHub()` + bridge cliente/servi
 
 Depende de: `core`, `pubsub`, `socket.io`, `socket.io-client`.
 
+## LLM (runtime + edges DECK)
+
+Migrados desde `cloud-router` (DECK). Detalle en [`LLM_RUNTIME.instructions.md`](../LAYER_1/LLM_RUNTIME.instructions.md) y [`EDGE.instructions.md`](../LAYER_1/EDGE.instructions.md).
+
+### `@network-engine/llm-runtime`
+
+Runtime neutral del pipeline LLM: `LLMProvider`, `processConversationJob()`, cola, estados DECK, máquina XState.
+
+```
+packages/llm-runtime/src/
+├── provider.ts           ← LLMProvider, ModelResolver, appendAssistantMessage
+├── processor.ts          ← processConversationJob()
+├── states.ts             ← DeckState, DeckEvent, DECK_TRANSITIONS (17)
+├── pipeline-machine.ts   ← pipelineMachine (XState 5)
+├── queue.ts              ← runConcurrentJobs()
+├── log-emitter.ts        ← LogEmitter (interface neutral)
+├── sampling.ts           ← SamplingProvider stub
+└── index.ts
+```
+
+Depende de: `core`, `xstate`.
+
+### `@network-engine/edge-openrouter`
+
+Adapter OpenRouter → `LLMProvider`. Único importador de `@openrouter/sdk`.
+
+```
+packages/edge-openrouter/src/
+├── provider.ts     ← createOpenRouterProvider()
+├── client.ts       ← getOpenRouterClient()
+├── retry.ts        ← withRetryableRequest
+├── models.ts       ← listModelsForPicker
+├── modelFilter.ts  ← assertModelAllowedById
+├── sessionId.ts    ← resolveOpenRouterSessionId
+└── index.ts
+```
+
+Depende de: `core`, `llm-runtime`, `@openrouter/sdk`.
+
+### `@network-engine/edge-llm-fs`
+
+Transporte filesystem (modo DECK): chokidar watcher, batch, movimiento atómico input→output→failed.
+
+```
+packages/edge-llm-fs/src/
+├── index.ts        ← createFileSystemLLMTransport(), createDefaultFsConfig()
+├── watcher.ts      ← startWatcher (chokidar)
+├── batch.ts        ← processBatch
+├── conversations.ts← carga/validación JSON
+├── move.ts         ← movimiento atómico
+├── processor.ts    ← orquestación por fichero
+├── logger.ts       ← createWinstonLogEmitter (LogEmitter)
+└── config.ts
+```
+
+Depende de: `core`, `llm-runtime`, `chokidar`, `winston`, `winston-daily-rotate-file`.
+
 ## Composition root
 
 ### `@network-engine/network-engine`
@@ -198,10 +258,17 @@ App runner + catálogo.
 ```
 packages/apps/src/
 ├── launcher.ts       ← App Launcher (entrypoint del monorepo)
-└── catalog/          ← catálogo (incluye MCP Navigator ALEPH OS)
+└── catalog/          ← catálogo (aleph-os, deck, hello, hub, graph, …)
+    └── deck/         ← DECK — procesador LLM por filesystem
+        ├── app.ts    ← DeckApp
+        ├── index.ts  ← deckDescriptor
+        ├── modelPicker.ts  ← selector stdin (U3: UI, no edge)
+        └── run.ts    ← entrypoint directo
 ```
 
 Importa los descriptores de las apps de lenguaje (`@network-engine/aleph-lang-app`, `@network-engine/compose-lang-app`).
+
+**DECK:** `bun run deck` (batch) · `bun run deck:watch` (chokidar). Wire: `createOpenRouterProvider` + `createFileSystemLLMTransport` + `createDeckModelResolver`.
 
 Depende de: `core`, `network-engine`, `pubsub`, `graphdb`, `mcp`, `mcp-runtime`, `edge-rest`, `edge-mcp`, `edge-pubsub` + apps de lenguaje.
 
@@ -236,9 +303,14 @@ edge-graphql → graphql                     (borde GraphQL)
 edge-graphdb → core, graphdb               (borde SPARQL/Ontotext)
 edge-pubsub  → core, pubsub                (hub Socket.IO)
 
+llm-runtime  → core, xstate                 (pipeline LLM neutral)
+edge-openrouter → core, llm-runtime, @openrouter/sdk
+edge-llm-fs  → core, llm-runtime, chokidar, winston
+
 network-engine → core, node, pubsub, mcp, mcp-runtime, mongo   (composition root)
 
-apps    → network-engine + adaptors + edge-* + apps de lenguaje
+apps    → network-engine + adaptors + edge-* + llm-runtime + apps de lenguaje
+         (deck: edge-openrouter + edge-llm-fs)
 gateway → core, mongo, graphql, edge-graphql
 ```
 
@@ -264,6 +336,8 @@ Desde la raíz del monorepo. Gestor de paquetes: **Bun** (no npm).
 | `bun run test:coverage` | tests con cobertura |
 | `bun run start` | lanza el App Launcher (`packages/apps/src/launcher.ts`) |
 | `bun run serve:aleph-os` / `serve:aleph-os-dynamic` / `serve:compose` / `serve:compose-lang` | lanza apps concretas del catálogo |
+| `bun run deck` | procesador DECK batch (`packages/apps/src/catalog/deck`) |
+| `bun run deck:watch` | DECK en modo watcher (chokidar) |
 | `bun run ci` | typecheck + test |
 | `bun run clean` | limpia `node_modules` y `dist` |
 | `bun run validate:traceability` | valida la matriz de trazabilidad |

@@ -24,6 +24,8 @@ Contiene constituciones, principios y convenciones.
   * [DOCKER](LAYER_0/DOCKER.instructions.md)
   * [MONGODB](LAYER_0/MONGODB.instructions.md)
   * [GRAPHQL](LAYER_0/GRAPHQL.instructions.md)
+  * [LLM](LAYER_0/LLM.instructions.md)
+  * [OPENROUTER](LAYER_0/OPENROUTER.instructions.md)
 
 * **[LAYER_1](LAYER_1/README.md)**: Análisis técnico estricto de los componentes.
   * [NETWORK_ENGINE](LAYER_1/NETWORK_ENGINE.instructions.md)
@@ -40,6 +42,7 @@ Contiene constituciones, principios y convenciones.
   * [DOCUMENT_STORE](LAYER_1/DOCUMENT_STORE.instructions.md)
   * [MONGO](LAYER_1/MONGO.instructions.md)
   * [GRAPHQL](LAYER_1/GRAPHQL.instructions.md)
+  * [LLM_RUNTIME](LAYER_1/LLM_RUNTIME.instructions.md)
 
 * **[LAYER_2](LAYER_2/README.md)**: Contexto operativo para el ecosistema.
   * [MONOREPO](LAYER_2/MONOREPO.instructions.md)
@@ -60,6 +63,7 @@ Contiene constituciones, principios y convenciones.
   * [DOCUMENT_STORE](LAYER_3/DOCUMENT_STORE.functional.md)
   * [MONGO](LAYER_3/MONGO.functional.md)
   * [GRAPHQL](LAYER_3/GRAPHQL.functional.md)
+  * [LLM_RUNTIME](LAYER_3/LLM_RUNTIME.functional.md)
 
 * **[LAYER_4](LAYER_4/README.md)**: Protocolos Operativos (DevOps Agent).
   * [LANGUAGES](LAYER_4/LANGUAGES.instructions.md)

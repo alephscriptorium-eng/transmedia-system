@@ -1,48 +1,26 @@
 {
-  "name": "network-engine",
-  "version": "1.0.0",
-  "description": "Plataforma para construir lenguajes. Modelador de Alephs",
+  "name": "@network-engine/workspace",
+  "version": "0.1.0",
+  "private": true,
   "type": "module",
   "workspaces": [
     "packages/*",
-    "packages/apps/gateway",
-    "LANGUAGES/*/package",
-    "LANGUAGES/*/app"
+    "LANGUAGES/aleph-lang/package",
+    "LANGUAGES/aleph-lang/app",
+    "LANGUAGES/compose-lang/package",
+    "LANGUAGES/compose-lang/app"
   ],
   "scripts": {
-    "clean": "rm -rf node_modules dist packages/*/node_modules packages/*/dist",
-    "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\"",
-    "lint": "eslint \"packages/**/*.ts\"",
-    "typecheck": "bun x tsc -b",
     "build": "bun x tsc -b",
-    "start": "cd packages/apps && bun run src/launcher.ts",
-    "test": "bun test ././packages/*/src/**/*.test.ts ././LANGUAGES/*/package/src/**/*.test.ts ././LANGUAGES/*/app/src/**/*.test.ts",
-    "test:watch": "bun test --watch ././packages/*/src/**/*.test.ts ././LANGUAGES/*/package/src/**/*.test.ts ././LANGUAGES/*/app/src/**/*.test.ts",
-    "test:coverage": "bun test --coverage ././packages/*/src/**/*.test.ts ././LANGUAGES/*/package/src/**/*.test.ts ././LANGUAGES/*/app/src/**/*.test.ts",
-    "dev": "bun test --watch ././packages/*/src/**/*.test.ts ././LANGUAGES/*/package/src/**/*.test.ts ././LANGUAGES/*/app/src/**/*.test.ts",
-    "ci": "bun run typecheck && bun run test",
-    "validate:traceability": "bun run scripts/validate-traceability.ts",
-    "serve:compose": "bun run start compose",
-    "serve:compose-lang": "bun run start compose-lang",
-    "serve:aleph-os": "bun run start aleph-os",
-    "serve:aleph-os-dynamic": "bun run start aleph-os-dynamic",
-    "build:aleph-os-ui": "bun x vite build --config packages/apps/src/catalog/aleph-os/ui/vite.config.ts",
-    "build:compose-lang-ui": "bun x vite build --config LANGUAGES/compose-lang/app/ui/vite.config.ts"
+    "typecheck": "bun x tsc -p packages/core --noEmit && bun x tsc -p packages/llm-runtime --noEmit && bun x tsc -p packages/edge-openrouter --noEmit && bun x tsc -p packages/edge-llm-fs --noEmit",
+    "typecheck:all": "bun x tsc -b",
+    "test": "bun test packages/core packages/llm-runtime packages/edge-openrouter packages/edge-llm-fs",
+    "deck": "bun run packages/apps/src/catalog/deck/run.ts",
+    "deck:watch": "bun run packages/apps/src/catalog/deck/run.ts --watch",
+    "ci": "bun run typecheck && bun run test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "AIGPLv1",
   "devDependencies": {
-    "@types/bun": "latest",
-    "@types/node": "^25.9.1",
-    "tsx": "^4.22.4",
-    "typescript": "^6.0.3"
-  },
-  "dependencies": {
-    "rxjs": "^7.8.2",
-    "xstate": "^5.32.0"
-  },
-  "overrides": {
-    "rollup": "npm:@rollup/wasm-node"
+    "bun-types": "latest",
+    "typescript": "^5.8.3"
   }
 }

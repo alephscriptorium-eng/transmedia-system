@@ -2,25 +2,18 @@
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "lib": [
-      "ESNext",
-      "DOM"
-    ],
+    "moduleResolution": "bundler",
     "strict": true,
-    "esModuleInterop": true,
+    "noEmit": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    "declaration": true,
-    "sourceMap": true,
-    "composite": true,
-    "experimentalDecorators": false,
-    "emitDecoratorMetadata": false,
-    "exactOptionalPropertyTypes": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedIndexedAccess": true,
-    "resolveJsonModule": true,
-    "incremental": true
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "types": ["bun-types"],
+    "paths": {
+      "@network-engine/core": ["./packages/core/src/index.ts"],
+      "@network-engine/llm-runtime": ["./packages/llm-runtime/src/index.ts"],
+      "@network-engine/edge-openrouter": ["./packages/edge-openrouter/src/index.ts"],
+      "@network-engine/edge-llm-fs": ["./packages/edge-llm-fs/src/index.ts"]
+    }
   }
 }

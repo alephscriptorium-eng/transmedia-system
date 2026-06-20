@@ -5,6 +5,7 @@ import { alephOsDescriptor } from './aleph-os';
 import { alephOsDynamicDescriptor } from './aleph-os-dynamic';
 import { hubDescriptor } from './hub';
 import { graphDescriptor } from './graph';
+import { deckDescriptor } from './deck';
 
 export const catalog = {
   hello: helloDescriptor,
@@ -15,6 +16,7 @@ export const catalog = {
   'aleph-os-dynamic': alephOsDynamicDescriptor,
   hub: hubDescriptor,
   graph: graphDescriptor,
+  deck: deckDescriptor,
 } as const;
 
 export type AppCatalog = typeof catalog;

@@ -40,6 +40,40 @@ Mapeo canónico entre conceptos del OS Cognitivo (`INSTRUCTIONS`) y paquetes del
 | `network-engine` | NETWORK_ENGINE (orquestador) | [NETWORK_ENGINE.instructions.md](NETWORK_ENGINE.instructions.md) | [NETWORK_ENGINE.functional.md](../LAYER_3/NETWORK_ENGINE.functional.md) | Composition root: ensambla core+node+pubsub+mcp+mcp-runtime+mongo (document sync) | ✅ Fase 9 |
 | `mongo` | DOCUMENT_STORE (Mongo) | [MONGO.instructions.md](MONGO.instructions.md) | [MONGO.functional.md](../LAYER_3/MONGO.functional.md) | Adaptador MongoDB de `DocumentStoreProtocol` + change streams ([ADR 0005](../../ADR/0005-document-store-async-first.md)) | ✅ Fase 9 |
 | `graphql` | GRAPHQL (proyección) | [GRAPHQL.instructions.md](GRAPHQL.instructions.md) | [GRAPHQL.functional.md](../LAYER_3/GRAPHQL.functional.md) | Proyección declarativa GraphQL desde contratos ([ADR 0006](../../ADR/0006-graphql-projection.md)) | ✅ Fase 9 |
+| `llm-runtime` | LLM_RUNTIME | [LLM_RUNTIME.instructions.md](LLM_RUNTIME.instructions.md) | [LLM_RUNTIME.functional.md](../LAYER_3/LLM_RUNTIME.functional.md) | Runtime neutral LLM: `LLMProvider`, pipeline XState, queue | ✅ S02-DECK |
+| `edge-openrouter` | EDGE (LLM) | [EDGE.instructions.md](EDGE.instructions.md) | [EDGE.functional.md](../LAYER_3/EDGE.functional.md) | Adapter OpenRouter → `LLMProvider` | ✅ S02-DECK |
+| `edge-llm-fs` | EDGE (LLM) | [EDGE.instructions.md](EDGE.instructions.md) | [EDGE.functional.md](../LAYER_3/EDGE.functional.md) | Transporte filesystem DECK (chokidar, batch) | ✅ S02-DECK |
+| `apps/catalog/deck` | APPS (DECK) | [APPS.instructions.md](APPS.instructions.md) | [APPS.functional.md](../LAYER_3/APPS.functional.md) | App DECK: `bun run deck` / `deck:watch` | ✅ S02-DECK |
+
+### Sampling ↔ LLM (trazabilidad S02-DECK)
+
+Cadena canónica para tareas cognitivas declaradas en contratos:
+
+```text
+DomainContract.sampling (SamplingCapability)
+  ↓
+SamplingProvider.sample()          [@network-engine/llm-runtime/sampling.ts]
+  ↓
+createSamplingProviderFromLLM()    [stub — wiring MCP en MT-3+]
+  ↓
+LLMProvider.sendChat()             [@network-engine/llm-runtime/provider.ts]
+  ↓
+createOpenRouterProvider()         [@network-engine/edge-openrouter]
+  ↓
+OpenRouter API
+```
+
+| Concepto | Artefacto | Paquete |
+| --- | --- | --- |
+| Declaración | `SamplingCapability` en `DomainContract` | `core` |
+| Contrato abstracto | `SamplingProvider` / `SamplingRequest` | `llm-runtime` |
+| Puente | `createSamplingProviderFromLLM(provider, defaultModel)` | `llm-runtime` |
+| Ejecución | `LLMProvider` / `processConversationJob` | `llm-runtime` |
+| Transporte cloud | `createOpenRouterProvider` | `edge-openrouter` |
+| Transporte offline | `createFileSystemLLMTransport` | `edge-llm-fs` |
+| UI modelo | `createDeckModelResolver` / `pickModel` | `apps/catalog/deck` |
+
+Regla: **Read = Resource · Ask = Prompt · Think = Sampling · Mutate = Tool** (ver §Tesis de la nueva máquina).
 
 ### Materializaciones LAYER_0 (drivers)
 
@@ -51,6 +85,8 @@ Mapeo canónico entre conceptos del OS Cognitivo (`INSTRUCTIONS`) y paquetes del
 | [RXJS.instructions.md](../LAYER_0/RXJS.instructions.md) | `core` (`orchestrator.ts`) | Infraestructura reactiva del núcleo |
 | [MONGODB.instructions.md](../LAYER_0/MONGODB.instructions.md) | `mongo` | Driver documental + change streams |
 | [GRAPHQL.instructions.md](../LAYER_0/GRAPHQL.instructions.md) | `graphql` | Proyección GraphQL declarativa |
+| [LLM.instructions.md](../LAYER_0/LLM.instructions.md) | `core`, `llm-runtime` | Tipos y pipeline LLM agnóstico |
+| [OPENROUTER.instructions.md](../LAYER_0/OPENROUTER.instructions.md) | `edge-openrouter` | SDK OpenRouter |
 | [XSTATE.instructions.md](../LAYER_0/XSTATE.instructions.md) | `core` (`engine.ts`) | Semántica operacional del núcleo |
 | [TS.instructions.md](../LAYER_0/TS.instructions.md) | Todo el monorepo | Metalenguaje anfitrión (Capa 0) |
 

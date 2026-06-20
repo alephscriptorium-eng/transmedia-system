@@ -63,3 +63,18 @@ Prohibido:
 - El runtime MCP neutral y su frontera funcional: [MCP_RUNTIME.functional.md](MCP_RUNTIME.functional.md).
 - Las apps como consumidor final del borde: [APPS.functional.md](APPS.functional.md).
 - El shim de borde para `subscriptions/listen`: [ADR 0001](../../ADR/0001-mcp-runtime-subscriptions-shim.md).
+
+## `edge-openrouter` y `edge-llm-fs` — borde LLM
+
+Migrados desde `cloud-router` (DECK). Completan el modelo de transporte:
+
+| Borde | Protocolo | Audiencia | Patrón |
+| --- | --- | --- | --- |
+| `edge-openrouter` | OpenRouter API | Modelos cloud | Request/Response + retry |
+| `edge-llm-fs` | Filesystem (JSON) | Agentes offline, batch | Cola Maildir-like |
+
+El filesystem es un transporte válido (cf. Maildir, spool): `input/*.json → processor → output/*.json`.
+
+Cuándo usar filesystem vs HTTP vs PubSub: filesystem para agentes sin servidor; PubSub para cluster; HTTP para integraciones síncronas.
+
+Ver [ADR 0010](../../ADR/0010-llm-provider-neutral-interface.md), [ADR 0011](../../ADR/0011-filesystem-llm-transport.md), [SPRINT01 ADR-003](../../SPRINT01/ADR/003-llm-provider-neutral-interface.md), [SPRINT01 ADR-004](../../SPRINT01/ADR/004-filesystem-llm-transport.md).

@@ -14,3 +14,4 @@ Esta carpeta contiene ANALISIS TÉCNICO de los componentes. Ligada a la carpeta 
 - `DOCUMENT_STORE.instructions.md`: `DocumentStoreProtocol` async-first ([ADR 0005](../../ADR/0005-document-store-async-first.md)).
 - `MONGO.instructions.md`: adaptador MongoDB de `DocumentStoreProtocol`.
 - `GRAPHQL.instructions.md`: proyección GraphQL desde `DomainContract` ([ADR 0006](../../ADR/0006-graphql-projection.md)).
+- `LLM_RUNTIME.instructions.md`: análisis técnico de `@network-engine/llm-runtime` (pipeline LLM neutral, DECK).

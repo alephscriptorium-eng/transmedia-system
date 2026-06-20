@@ -17,6 +17,9 @@
     { "path": "../edge-rest" },
     { "path": "../edge-mcp" },
     { "path": "../edge-pubsub" },
+    { "path": "../llm-runtime" },
+    { "path": "../edge-openrouter" },
+    { "path": "../edge-llm-fs" },
     { "path": "../../LANGUAGES/aleph-lang/app" },
     { "path": "../../LANGUAGES/compose-lang/app" }
   ]

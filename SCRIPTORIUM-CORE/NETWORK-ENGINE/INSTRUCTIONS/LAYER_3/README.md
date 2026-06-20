@@ -13,3 +13,4 @@ Esta carpeta contiene ANALISIS FUNCIONAL de los componentes.
 - `DOCUMENT_STORE.functional.md`: persistencia documental y change notifications ([ADR 0005](../../ADR/0005-document-store-async-first.md)).
 - `MONGO.functional.md`: adaptador MongoDB y read-model reactivo.
 - `GRAPHQL.functional.md`: proyección GraphQL Resource-first ([ADR 0006](../../ADR/0006-graphql-projection.md)).
+- `LLM_RUNTIME.functional.md`: análisis funcional del pipeline LLM y puente Sampling.

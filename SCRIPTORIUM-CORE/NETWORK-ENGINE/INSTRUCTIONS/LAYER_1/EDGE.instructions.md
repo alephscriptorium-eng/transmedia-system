@@ -173,6 +173,30 @@ Prohibido:
 
 □ Ejecuta `bun run typecheck` en el workspace sin errores.
 
+### `@network-engine/edge-openrouter` — adapter OpenRouter → `LLMProvider`
+
+Implementación concreta del contrato `LLMProvider` sobre `@openrouter/sdk`. **Único punto** que importa el SDK OpenRouter.
+
+- **Código:** `packages/edge-openrouter/src/`
+- **API:** `createOpenRouterProvider({ client, retry? })` → `LLMProvider`
+- **Auxiliares:** `listModelsForPicker()`, `assertModelAllowedById()`, `resolveOpenRouterSessionId()`
+- **Depende de:** `core`, `llm-runtime`, `@openrouter/sdk`
+- **Capacidades:** retry con backoff (`withRetryableRequest`), session routing, cache control Anthropic (`enableCache`), context-compression plugin (`compressContext`), emisión de eventos DECK (`CACHE_HIT`, `LLM_REQUEST_RETRY`, `SESSION_CONTINUE`)
+- **Límite:** no contiene `modelPicker` stdin — la resolución interactiva vive en `apps/catalog/deck` (U3)
+- **Protocolo base:** [LAYER_0/OPENROUTER.instructions.md](../LAYER_0/OPENROUTER.instructions.md)
+
+### `@network-engine/edge-llm-fs` — transporte filesystem (modo DECK)
+
+Adapter de I/O por filesystem: cola Maildir-like `input/*.json → processor → output/*.json`. **Único punto** que importa `chokidar` y usa `node:fs` para el pipeline LLM.
+
+- **Código:** `packages/edge-llm-fs/src/`
+- **API:** `createFileSystemLLMTransport({ provider, resolveModel, config, log? })` → `{ runBatch, runWatch }`
+- **Config:** `createDefaultFsConfig()` — `inputDir`, `outputDir`, `failedDir`, `debounceMs`, `maxConcurrency`, `jobDelayMs`, …
+- **Depende de:** `core`, `llm-runtime`, `chokidar`, `winston`, `winston-daily-rotate-file`
+- **Logging:** `createWinstonLogEmitter()` implementa `LogEmitter` de `llm-runtime`
+- **Límite:** no conoce OpenRouter directamente — recibe `LLMProvider` inyectado
+- **ADR:** [SPRINT01/ADR/004](../../SPRINT01/ADR/004-filesystem-llm-transport.md)
+
 ## Referencias
 
 - [LAYER_3/EDGE.functional.md](../LAYER_3/EDGE.functional.md) — racional funcional de la separación transporte/runtime.
